@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.mms.userservice.dto.LoginRequest;
 import com.mms.userservice.dto.LoginResponse;
 import com.mms.userservice.dto.RegisterRequest;
+import com.mms.userservice.dto.UpdateProfileRequest;
 import com.mms.userservice.dto.UserResponse;
 import com.mms.userservice.service.UserService;
 
@@ -59,4 +61,28 @@ public class UserController {
 
         return ResponseEntity.ok(userDetails);
     }
+    
+
+    @GetMapping("/profile")
+    public ResponseEntity<UserResponse> getUserProfile(
+    		Authentication authentication) {
+
+    	UserResponse response =
+    			userService.getUserProfile(authentication.getName());
+
+    	return ResponseEntity.ok(response);
+    }
+
+    @PutMapping("/profile")
+    public ResponseEntity<UserResponse> updateUserProfile(
+    		Authentication authentication,
+    		@Valid @RequestBody UpdateProfileRequest request) {
+
+    	UserResponse response = userService.updateUserProfile(
+    			authentication.getName(), request
+    			);
+
+    	return ResponseEntity.ok(response);
+    }
+
 }
