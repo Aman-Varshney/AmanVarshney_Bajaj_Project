@@ -1,0 +1,3 @@
+app:
+  name: Manufacturing Management System
+  environment: development
