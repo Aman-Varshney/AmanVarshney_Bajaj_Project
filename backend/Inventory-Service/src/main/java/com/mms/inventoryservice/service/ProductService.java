@@ -80,11 +80,12 @@ public class ProductService {
                 updatedProduct.getCategory().getId()
         ).orElseThrow(() -> new RuntimeException("Category not found"));
 
-        if (updatedProduct.getName() == null ||
-                updatedProduct.getUnitPrice() == null ||
-                updatedProduct.getUnitPrice().signum() < 0 ||
-                updatedProduct.getQuantityInStock() == null ||
-                updatedProduct.getQuantityInStock() < 0) {
+        if (updatedProduct.getName() == null || updatedProduct.getName().isBlank()
+                || updatedProduct.getSku() == null || updatedProduct.getSku().isBlank()
+                || updatedProduct.getUnitPrice() == null
+                || updatedProduct.getUnitPrice().signum() < 0
+                || updatedProduct.getQuantityInStock() == null
+                || updatedProduct.getQuantityInStock() < 0) {
             throw new RuntimeException("Invalid product details");
         }
 
