@@ -1,0 +1,146 @@
+
+<div class="page-header">
+  <div>
+    <h1>Category Management</h1>
+    <p>Create, view, update and delete product categories.</p>
+  </div>
+</div>
+
+<div class="category-layout">
+
+  <!-- Category Form -->
+  <div class="form-card">
+
+    <h2>
+      {{ editingId === null ? 'Add New Category' : 'Edit Category' }}
+    </h2>
+
+    <form #categoryForm="ngForm" (ngSubmit)="saveCategory()">
+
+      <div class="form-group">
+        <label for="name">Category Name *</label>
+
+        <input
+          id="name"
+          type="text"
+          name="name"
+          [(ngModel)]="category.name"
+          placeholder="Enter category name"
+          maxlength="100"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+
+        <textarea
+          id="description"
+          name="description"
+          [(ngModel)]="category.description"
+          placeholder="Enter category description"
+          maxlength="500"
+          rows="4">
+        </textarea>
+      </div>
+
+      <div class="form-actions">
+
+        <button
+          type="submit"
+          class="primary-button"
+          [disabled]="saving || !categoryForm.valid">
+          {{ saving ? 'Saving...' :
+             editingId === null ? 'Create Category' : 'Update Category' }}
+        </button>
+
+        @if (editingId !== null) {
+          <button
+            type="button"
+            class="secondary-button"
+            (click)="resetForm()">
+            Cancel
+          </button>
+        }
+
+      </div>
+
+    </form>
+
+    @if (successMessage) {
+      <div class="success-message">{{ successMessage }}</div>
+    }
+
+    @if (errorMessage) {
+      <div class="error-message">{{ errorMessage }}</div>
+    }
+
+  </div>
+
+  <!-- Category List -->
+  <div class="list-card">
+
+    <div class="list-heading">
+      <div>
+        <h2>All Categories</h2>
+        <p>{{ categories.length }} categories found</p>
+      </div>
+
+      <button class="secondary-button" (click)="loadCategories()">
+        Refresh
+      </button>
+    </div>
+
+    @if (loading) {
+      <p class="empty-message">Loading categories...</p>
+    }
+    @else if (categories.length === 0) {
+      <p class="empty-message">No categories found. Create your first category.</p>
+    }
+    @else {
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Category Name</th>
+              <th>Description</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (item of categories; track item.id) {
+              <tr>
+                <td>{{ item.id }}</td>
+                <td><strong>{{ item.name }}</strong></td>
+                <td>{{ item.description || '-' }}</td>
+                <td>
+                  <div class="action-buttons">
+                    <button
+                      class="edit-button"
+                      (click)="editCategory(item)">
+                      Edit
+                    </button>
+
+                    <button
+                      class="delete-button"
+                      (click)="deleteCategory(item)">
+                      Delete
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+
+        </table>
+      </div>
+
+    }
+
+  </div>
+
+</div>
+
